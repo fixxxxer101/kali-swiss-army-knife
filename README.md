@@ -14,9 +14,13 @@ step in that direction.
 - Reads a catalog of the Kali tools installed on **your** machine
 - Browses them by category (54 categories, 231 tools on the reference
   system) with a live search across names and descriptions
-- Shows each tool's exact launch command before you run it
-- Launches terminal tools in a terminal that **stays open** after the
-  tool exits, so output is never lost; GUI tools launch detached
+- Clicking a tool opens its **use panel**: the exact command, an
+  arguments field, and buttons to run it, show its own `--help`, or
+  read its man page
+- Terminal tools run **inside the window**, in the built-in console —
+  live output, a Stop button, and an input line for interactive tools.
+  No separate terminal ever opens. Graphical tools launch as their
+  own window
 
 ## Install
 
