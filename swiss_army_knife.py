@@ -36,11 +36,25 @@ import sys
 import time
 from datetime import datetime
 
-FALLBACK_VERSION = "1.2.0"
+FALLBACK_VERSION = "1.2.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE_CATALOG = "/trinity/knowledge/toolbox/catalog.json"
 BUNDLED_CATALOG = os.path.join(HERE, "catalog.json")
 LOG_PATH = os.path.join(HERE, "knife.log")
+# The fixed system tool dirs. Availability checks and child processes
+# use these explicitly: many Kali tools live in /sbin or /usr/sbin,
+# and whether those dirs are on PATH depends on how this app happened
+# to be launched (desktop icon vs SSH shell gave different answers —
+# v1.2.0 wrongly reported 14 installed tools as missing that way).
+SYSTEM_DIRS = [
+    "/usr/local/sbin",
+    "/usr/local/bin",
+    "/usr/sbin",
+    "/usr/bin",
+    "/sbin",
+    "/bin",
+]
+FULL_PATH = ":".join(SYSTEM_DIRS)
 
 
 def log_event(kind, message):
@@ -95,25 +109,31 @@ def base_command(exec_str):
 def tool_available(tool):
     """Is this entry's command actually on this machine? Kali's menu
     ships .desktop entries for tools whose packages were never
-    installed; those entries faceplant with 'command not found'."""
+    installed; those entries faceplant with 'command not found'.
+    Checks the fixed system dirs, not just the inherited PATH, so the
+    answer is the same no matter how the app was launched."""
     base = base_command(tool.get("exec", ""))
     if not base:
         return False
     if base.startswith("/"):
         return os.access(base, os.X_OK)
-    return shutil.which(base) is not None
+    dirs = SYSTEM_DIRS + os.environ.get("PATH", "").split(os.pathsep)
+    return any(os.access(os.path.join(d, base), os.X_OK) for d in dirs if d)
 
 
 def launch_detached(tool):
     cmd = clean_exec(tool.get("exec", ""))
     if not cmd:
         return False, "this entry has no command"
+    env = dict(os.environ)
+    env["PATH"] = FULL_PATH + os.pathsep + env.get("PATH", "")
     try:
         subprocess.Popen(
             shlex.split(cmd),
             start_new_session=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            env=env,
         )
         log_event("LAUNCH", f"detached {tool.get('name')}: {cmd}")
         return True, cmd
@@ -171,7 +191,7 @@ def run_selftest():
 
     def probe(tool, flag):
         cmd = clean_exec(tool.get("exec", ""))
-        full = f"{cmd} {flag} 2>&1 | head -n 200"
+        full = f"export PATH={FULL_PATH}:$PATH; {cmd} {flag} 2>&1 | head -n 200"
         proc = QProcess()
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         started = time.monotonic()
@@ -391,7 +411,7 @@ def main():
         log_event("LAUNCH", f"{label}: {command_line}")
         console_write(f"\n$ {command_line}\n")
         status.showMessage(f"Running: {label}")
-        proc.start("bash", ["-c", command_line])
+        proc.start("bash", ["-c", f"export PATH={FULL_PATH}:$PATH; {command_line}"])
         if not proc.waitForStarted(3000):
             log_event("FAIL", f"{label}: failed to start")
             console_write("[failed to start]\n")
