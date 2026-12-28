@@ -21,6 +21,26 @@ step in that direction.
   live output, a Stop button, and an input line for interactive tools.
   No separate terminal ever opens. Graphical tools launch as their
   own window
+- Entries whose program was never installed are marked
+  **[not installed]** with Run disabled — Kali's menu ships entries
+  for tools that aren't on the machine, and now you can see which
+  ones before you click
+- Help tries `--help` first and falls back to `-h` automatically for
+  tools that reject the long flag
+
+## Logging and self-test
+
+Every launch is logged to `knife.log` beside the app: tool, full
+command, exit code, duration, and the tail of the output. A tool that
+misbehaves leaves evidence.
+
+A battery test of the run process itself (a spread of tools across
+the catalog, `--help` and `--version` probes, classified OK /
+not-installed / wrong-flag / failed):
+
+```
+python3 swiss_army_knife.py --selftest
+```
 
 ## Install
 

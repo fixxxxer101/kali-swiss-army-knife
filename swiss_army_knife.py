@@ -12,6 +12,16 @@ live output and an input line for interactive tools; nothing pops out
 to a separate terminal. Graphical tools still launch as their own
 window.
 
+Every launch is logged to knife.log beside this script: tool, full
+command, start/finish, exit code, duration, and the tail of the output,
+so a tool that misbehaves leaves evidence instead of a shrug.
+
+    python3 swiss_army_knife.py            the GUI
+    python3 swiss_army_knife.py --check    catalog self-check, no display
+    python3 swiss_army_knife.py --selftest battery-test the run process
+                                           against a spread of tools and
+                                           report what actually works
+
 Version: read from the VERSION file beside this script (single source
 of truth); falls back to the constant below.
 """
@@ -20,13 +30,28 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
+import time
+from datetime import datetime
 
-FALLBACK_VERSION = "1.1.0"
+FALLBACK_VERSION = "1.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE_CATALOG = "/trinity/knowledge/toolbox/catalog.json"
 BUNDLED_CATALOG = os.path.join(HERE, "catalog.json")
+LOG_PATH = os.path.join(HERE, "knife.log")
+
+
+def log_event(kind, message):
+    stamp = datetime.now().isoformat(timespec="seconds")
+    line = f"{stamp} [{kind}] {message}\n"
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(line)
+    except OSError:
+        pass
+    return line
 
 
 def app_version():
@@ -67,6 +92,18 @@ def base_command(exec_str):
     return parts[0] if parts else ""
 
 
+def tool_available(tool):
+    """Is this entry's command actually on this machine? Kali's menu
+    ships .desktop entries for tools whose packages were never
+    installed; those entries faceplant with 'command not found'."""
+    base = base_command(tool.get("exec", ""))
+    if not base:
+        return False
+    if base.startswith("/"):
+        return os.access(base, os.X_OK)
+    return shutil.which(base) is not None
+
+
 def launch_detached(tool):
     cmd = clean_exec(tool.get("exec", ""))
     if not cmd:
@@ -78,8 +115,10 @@ def launch_detached(tool):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
+        log_event("LAUNCH", f"detached {tool.get('name')}: {cmd}")
         return True, cmd
     except OSError as exc:
+        log_event("FAIL", f"detached {tool.get('name')}: {exc}")
         return False, str(exc)
 
 
@@ -96,9 +135,100 @@ def run_check():
     return 0
 
 
+SELFTEST_MAJORS = [
+    "nmap", "sqlmap", "hydra", "john", "hashcat", "aircrack-ng",
+    "binwalk", "whatweb", "gobuster", "nikto", "wpscan", "msfconsole",
+    "searchsploit", "enum4linux", "smbclient", "responder",
+]
+
+
+def run_selftest():
+    """Drive the same QProcess run path the GUI uses against a spread
+    of catalog tools (--help and --version probes, stdin closed, 10s
+    timeout each) and log a verdict per tool."""
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PySide6.QtCore import QCoreApplication, QEventLoop, QProcess, QTimer
+
+    app = QCoreApplication(sys.argv)
+    tools, _categories = load_catalog()
+    terminal_tools = [t for t in tools if t.get("terminal")]
+    terminal_tools.sort(key=lambda t: t.get("name", "").lower())
+
+    sample = []
+    seen = set()
+    step = max(1, len(terminal_tools) // 12)
+    for t in terminal_tools[::step][:12]:
+        sample.append(t)
+        seen.add(t.get("name"))
+    by_name = {t.get("name"): t for t in terminal_tools}
+    for name in SELFTEST_MAJORS:
+        if name in by_name and name not in seen:
+            sample.append(by_name[name])
+            seen.add(name)
+
+    log_event("SELFTEST", f"start: {len(sample)} tools x (--help, --version)")
+    results = []
+
+    def probe(tool, flag):
+        cmd = clean_exec(tool.get("exec", ""))
+        full = f"{cmd} {flag} 2>&1 | head -n 200"
+        proc = QProcess()
+        proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+        started = time.monotonic()
+        proc.start("bash", ["-c", full])
+        if not proc.waitForStarted(3000):
+            return ("FAIL", full, -1, 0, "failed to start")
+        proc.closeWriteChannel()
+        timed_out = False
+        if not proc.waitForFinished(10000):
+            timed_out = True
+            proc.kill()
+            proc.waitForFinished(2000)
+        ms = int((time.monotonic() - started) * 1000)
+        out = bytes(proc.readAll()).decode("utf-8", errors="replace")
+        code = proc.exitCode()
+        low = out.lower()
+        if timed_out:
+            verdict, note = "FAIL", "timeout after 10s"
+        elif "command not found" in low:
+            verdict, note = "MISS", "binary not installed on this machine"
+        elif "invalid option" in low or "unrecognized option" in low or "unknown option" in low:
+            verdict, note = "FLAG", "tool answered but rejects this flag (its help uses a different one)"
+        elif out.strip():
+            verdict, note = "OK", out.strip().splitlines()[0][:100]
+        else:
+            verdict, note = "FAIL", f"no output (exit {code})"
+        log_event(
+            "SELFTEST",
+            f"{verdict} {tool.get('name')} {flag}: exit={code} {ms}ms — {note}",
+        )
+        print(f"{verdict:4} {tool.get('name'):16} {flag:9} exit={code} {ms}ms — {note}")
+        return (verdict, full, code, ms, note)
+
+    for tool in sample:
+        for flag in ("--help", "--version"):
+            results.append(probe(tool, flag))
+
+    ok = sum(1 for r in results if r[0] == "OK")
+    miss = sum(1 for r in results if r[0] == "MISS")
+    flag = sum(1 for r in results if r[0] == "FLAG")
+    fail = sum(1 for r in results if r[0] == "FAIL")
+    log_event(
+        "SELFTEST",
+        f"done: OK={ok} MISS(not installed)={miss} FLAG(wrong flag)={flag} FAIL={fail} of {len(results)}",
+    )
+    print(
+        f"\nSELFTEST: {ok} OK · {miss} not-installed · {flag} wrong-flag · "
+        f"{fail} failed — of {len(results)} probes. Full log: {LOG_PATH}"
+    )
+    return 0 if fail == 0 else 1
+
+
 def main():
     if "--check" in sys.argv:
         return run_check()
+    if "--selftest" in sys.argv:
+        return run_selftest()
 
     from PySide6.QtCore import QProcess, Qt, QTimer
     from PySide6.QtGui import QFont
@@ -119,6 +249,15 @@ def main():
     )
 
     tools, categories = load_catalog()
+    for t in tools:
+        t["available"] = tool_available(t)
+    missing = [t["name"] for t in tools if not t["available"]]
+    log_event(
+        "START",
+        f"v{app_version()} catalog={catalog_path()} "
+        f"tools={len(tools)} categories={len(categories)} "
+        f"not-installed={len(missing)}: {', '.join(missing)}",
+    )
     by_category = {}
     for t in tools:
         by_category.setdefault(t.get("category", "uncategorized"), []).append(t)
@@ -183,6 +322,7 @@ def main():
     for b in (run_btn, help_btn, man_btn, stop_btn, clear_btn):
         b.setEnabled(False)
         btn_row.addWidget(b)
+    clear_btn.setEnabled(True)
     use_layout.addLayout(btn_row)
 
     console = QPlainTextEdit()
@@ -218,7 +358,7 @@ def main():
     win.setStatusBar(status)
     win.setCentralWidget(central)
 
-    state = {"category": None, "tool": None}
+    state = {"category": None, "tool": None, "started": 0.0, "label": "", "output_tail": []}
     proc = QProcess(win)
     proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
     help_timer = QTimer(win)
@@ -228,24 +368,37 @@ def main():
         console.moveCursor(console.textCursor().MoveOperation.End)
         console.insertPlainText(text)
         console.ensureCursorVisible()
+        for line in text.splitlines():
+            state["output_tail"].append(line)
+        state["output_tail"] = state["output_tail"][-5:]
 
     def set_running(running):
-        run_btn.setEnabled(not running and state["tool"] is not None)
-        help_btn.setEnabled(not running and state["tool"] is not None)
-        man_btn.setEnabled(not running and state["tool"] is not None)
+        t = state["tool"]
+        run_btn.setEnabled(
+            not running and t is not None and t.get("available", True)
+        )
+        help_btn.setEnabled(not running and t is not None)
+        man_btn.setEnabled(not running and t is not None)
         stop_btn.setEnabled(running)
         input_edit.setEnabled(running)
 
-    def start_in_console(command_line, label, timeout_s=0):
+    def start_in_console(command_line, label, timeout_s=0, close_stdin=False):
         if proc.state() != QProcess.ProcessState.NotRunning:
             return
+        state["started"] = time.monotonic()
+        state["label"] = label
+        state["output_tail"] = []
+        log_event("LAUNCH", f"{label}: {command_line}")
         console_write(f"\n$ {command_line}\n")
         status.showMessage(f"Running: {label}")
         proc.start("bash", ["-c", command_line])
         if not proc.waitForStarted(3000):
+            log_event("FAIL", f"{label}: failed to start")
             console_write("[failed to start]\n")
             status.showMessage(f"Failed to start: {label}")
             return
+        if close_stdin:
+            proc.closeWriteChannel()
         set_running(True)
         if timeout_s:
             help_timer.start(timeout_s * 1000)
@@ -257,12 +410,19 @@ def main():
 
     def on_finished(exit_code, _status):
         help_timer.stop()
+        ms = int((time.monotonic() - state["started"]) * 1000)
+        tail = " | ".join(state["output_tail"])
+        log_event(
+            "FINISH",
+            f"{state['label']}: exit={exit_code} {ms}ms tail: {tail[:300]}",
+        )
         console_write(f"\n[finished — exit code {exit_code}]\n")
         status.showMessage(f"Finished (exit code {exit_code})")
         set_running(False)
 
     def on_help_timeout():
         if proc.state() != QProcess.ProcessState.NotRunning:
+            log_event("TIMEOUT", f"{state['label']}: no answer in time, terminated")
             proc.terminate()
             console_write("\n[stopped — the tool did not answer in time]\n")
 
@@ -297,7 +457,10 @@ def main():
             item.setData(Qt.ItemDataRole.UserRole, t)
             name = t.get("name", "?")
             comment = t.get("comment", "")
-            item.setText(f"{name} — {comment}" if comment else name)
+            text = f"{name} — {comment}" if comment else name
+            if not t.get("available", True):
+                text += "  [not installed]"
+            item.setText(text)
             tool_list.addItem(item)
 
     def on_category_changed():
@@ -320,19 +483,31 @@ def main():
             kind = "runs in the console below"
         else:
             kind = "graphical — Run opens it as its own window"
+        if t.get("available", True):
+            note = "Help shows the tool's own options; Manual opens its man page — both in the console."
+        else:
+            note = (
+                "<b>Not installed on this machine.</b> Kali's menu ships this "
+                "entry, but the program itself was never installed — Run is "
+                "disabled. Help and Manual will show whatever exists."
+            )
         detail.setText(
             f"<b>{t.get('name', '?')}</b> · {pretty_category(t.get('category', ''))} · {kind}<br>"
-            f"<code>{cmd}</code><br>"
-            f"Help shows the tool's own options; Manual opens its man page — both in the console."
+            f"<code>{cmd}</code><br>{note}"
         )
         if proc.state() == QProcess.ProcessState.NotRunning:
-            run_btn.setEnabled(True)
+            run_btn.setEnabled(t.get("available", True))
             help_btn.setEnabled(True)
             man_btn.setEnabled(True)
 
     def do_run():
         t = state["tool"]
         if t is None:
+            return
+        if not t.get("available", True):
+            console_write(
+                f"\n{t.get('name')} is not installed on this machine — nothing to run.\n"
+            )
             return
         if not t.get("terminal"):
             ok, info = launch_detached(t)
@@ -353,8 +528,17 @@ def main():
         if t is None:
             return
         cmd = clean_exec(t.get("exec", ""))
+        chain = (
+            f"out=$({cmd} --help 2>&1); "
+            "printf '%s\\n' \"$out\" | head -n 200; "
+            "if printf '%s' \"$out\" | grep -qiE 'invalid option|unknown option|unrecognized option'; "
+            f"then echo; echo '--- --help not accepted; trying -h ---'; {cmd} -h 2>&1 | head -n 200; fi"
+        )
         start_in_console(
-            f"{cmd} --help 2>&1 | head -n 200", f"{t.get('name')} --help", timeout_s=10
+            chain,
+            f"{t.get('name')} --help",
+            timeout_s=10,
+            close_stdin=True,
         )
 
     def do_man():
@@ -366,10 +550,12 @@ def main():
             f"MANWIDTH=100 man {shlex.quote(base)} 2>/dev/null | col -b | head -n 300",
             f"man {base}",
             timeout_s=10,
+            close_stdin=True,
         )
 
     def do_stop():
         if proc.state() != QProcess.ProcessState.NotRunning:
+            log_event("STOP", f"{state['label']}: stopped by user")
             proc.terminate()
             QTimer.singleShot(2000, lambda: proc.state() != QProcess.ProcessState.NotRunning and proc.kill())
             console_write("\n[stopped by user]\n")
@@ -389,7 +575,6 @@ def main():
     man_btn.clicked.connect(do_man)
     stop_btn.clicked.connect(do_stop)
     clear_btn.clicked.connect(console.clear)
-    clear_btn.setEnabled(True)
     args_edit.returnPressed.connect(do_run)
     input_edit.returnPressed.connect(do_send_input)
     search.textChanged.connect(lambda _text: refresh_tools())
