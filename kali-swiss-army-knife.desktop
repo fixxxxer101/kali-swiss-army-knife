@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kali Swiss Army Knife
+Comment=Browse, search and launch every Kali tool on this machine
+Exec=python3 /home/USER/swiss-army-knife/swiss_army_knife.py
+Icon=/home/USER/swiss-army-knife/icon.png
+Terminal=false
+Categories=Utility;System;

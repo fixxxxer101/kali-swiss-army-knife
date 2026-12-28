@@ -1,0 +1,2140 @@
+{
+ "count": 231,
+ "categories": {
+  "kali-reporting-tools": 5,
+  "kali-radio-frequency": 3,
+  "kali-collection": 4,
+  "kali-kali-offsec-links": 9,
+  "kali-forensic-imaging-tools": 1,
+  "kali-brute-force": 6,
+  "kali-wifi-credential-access": 6,
+  "kali-network-information": 7,
+  "kali-resource-development": 18,
+  "kali-remote-system-discovery": 6,
+  "kali-network-sniffing": 7,
+  "kali-sleuth-kit-suite": 28,
+  "kali-forensics": 4,
+  "kali-active-directory": 1,
+  "kali-web-vulnerability-scanning": 7,
+  "kali-application-layer-protocol": 2,
+  "kali-password-profiling-wordlists": 5,
+  "kali-os-credential-dumping": 3,
+  "kali-initial-access": 6,
+  "kali-protect": 1,
+  "kali-non-application-layer-protocol": 4,
+  "kali-web-scanning": 9,
+  "kali-protocol-tunneling": 11,
+  "kali-network-information-dns": 3,
+  "kali-network-share-discovery": 4,
+  "kali-pass-the-hash": 7,
+  "kali-defense-evasion": 3,
+  "kali-system-services": 3,
+  "kali-forensic-carving-tools": 6,
+  "kali-hash-identification": 2,
+  "kali-password-cracking": 4,
+  "kali-network-service-discovery": 2,
+  "kali-databases": 3,
+  "kali-lateral-movement": 3,
+  "kali-exfiltration": 1,
+  "kali-wifi": 2,
+  "kali-persistence": 3,
+  "kali-privilege-escalation": 4,
+  "kali-reconnaissance": 1,
+  "kali-nfc": 3,
+  "kali-system-network-configuration-discovery": 2,
+  "kali-snmp": 2,
+  "kali-pdf-forensics-tools": 2,
+  "kali-command-and-control": 2,
+  "kali-execution": 1,
+  "kali-services-and-other-tools": 4,
+  "kali-credential-access": 1,
+  "kali-account-discovery": 1,
+  "kali-host-information": 2,
+  "kali-bluetooth": 1,
+  "kali-ssl-tls": 2,
+  "kali-smtp": 1,
+  "kali-network-security-appliances": 2,
+  "kali-voip": 1
+ },
+ "tools": [
+  {
+   "name": "cherrytree",
+   "comment": "A hierarchical note taking application",
+   "exec": "cherrytree %f",
+   "terminal": false,
+   "icon": "cherrytree",
+   "category": "kali-reporting-tools",
+   "desktop": "cherrytree.desktop"
+  },
+  {
+   "name": "gqrx",
+   "comment": "Software Defined Radio GUI application",
+   "exec": "gqrx",
+   "terminal": false,
+   "icon": "gqrx",
+   "category": "kali-radio-frequency",
+   "desktop": "dk.gqrx.gqrx.desktop"
+  },
+  {
+   "name": "ettercap-pkexec",
+   "comment": "Graphical pkexec-based launcher for ettercap",
+   "exec": "ettercap-pkexec -G",
+   "terminal": false,
+   "icon": "ettercap",
+   "category": "kali-collection",
+   "desktop": "ettercap.desktop"
+  },
+  {
+   "name": "Exploit Database",
+   "comment": "Archive of public exploits that is CVE compliant",
+   "exec": "x-www-browser https://www.exploit-db.com/",
+   "terminal": false,
+   "icon": "exploit-db",
+   "category": "kali-kali-offsec-links",
+   "desktop": "exploit-database.desktop"
+  },
+  {
+   "name": "gnuradio-companion",
+   "comment": "GNU Radio Companion (GRC) is a graphical tool for creating GNU Radio signal flowgraphs.",
+   "exec": "gnuradio-companion %F",
+   "terminal": false,
+   "icon": "gnuradio-grc",
+   "category": "kali-radio-frequency",
+   "desktop": "gnuradio-grc.desktop"
+  },
+  {
+   "name": "guymager",
+   "comment": "A forensic acquisition program",
+   "exec": "pkexec guymager",
+   "terminal": false,
+   "icon": "guymager_128",
+   "category": "kali-forensic-imaging-tools",
+   "desktop": "guymager.desktop"
+  },
+  {
+   "name": "xhydra",
+   "comment": "Gtk+3 frontend for thc-hydra",
+   "exec": "xhydra %F",
+   "terminal": false,
+   "icon": "kali-xhydra",
+   "category": "kali-brute-force",
+   "desktop": "hydra-gtk.desktop"
+  },
+  {
+   "name": "aircrack-ng",
+   "comment": "A 802.11 WEP / WPA-PSK key cracker",
+   "exec": "aircrack-ng --help",
+   "terminal": true,
+   "icon": "kali-aircrack-ng",
+   "category": "kali-wifi-credential-access",
+   "desktop": "kali-aircrack-ng.desktop"
+  },
+  {
+   "name": "amass",
+   "comment": "In-depth DNS Enumeration and Network Mapping",
+   "exec": "amass -h",
+   "terminal": true,
+   "icon": "kali-amass",
+   "category": "kali-network-information",
+   "desktop": "kali-amass.desktop"
+  },
+  {
+   "name": "apktool",
+   "comment": "Tool for reverse engineering Android apk files",
+   "exec": "apktool",
+   "terminal": true,
+   "icon": "kali-apktool",
+   "category": "kali-resource-development",
+   "desktop": "kali-apktool.desktop"
+  },
+  {
+   "name": "arp-scan",
+   "comment": "Send ARP requests to target hosts and display responses",
+   "exec": "arp-scan -h",
+   "terminal": true,
+   "icon": "kali-arp-scan",
+   "category": "kali-remote-system-discovery",
+   "desktop": "kali-arp-scan.desktop"
+  },
+  {
+   "name": "arping",
+   "comment": "Sends arp and/or ip pings to a given host",
+   "exec": "arping --help",
+   "terminal": true,
+   "icon": "kali-arping",
+   "category": "kali-remote-system-discovery",
+   "desktop": "kali-arping.desktop"
+  },
+  {
+   "name": "arpspoof",
+   "comment": "Intercept packets on a switched LAN",
+   "exec": "sudo arpspoof",
+   "terminal": true,
+   "icon": "kali-arpspoof",
+   "category": "kali-network-sniffing",
+   "desktop": "kali-arpspoof.desktop"
+  },
+  {
+   "name": "atk6-thcping6",
+   "comment": "The Hacker Choice's IPv6 Attack Toolkit",
+   "exec": "atk6-thcping6 -h",
+   "terminal": true,
+   "icon": "kali-atk6-thcping6",
+   "category": "kali-remote-system-discovery",
+   "desktop": "kali-atk6-thcping6.desktop"
+  },
+  {
+   "name": "autopsy",
+   "comment": "Autopsy Forensic Browser",
+   "exec": "sudo autopsy",
+   "terminal": true,
+   "icon": "kali-autopsy",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-autopsy.desktop"
+  },
+  {
+   "name": "binwalk",
+   "comment": "Tool for searching binary images for embedded files and executable code",
+   "exec": "binwalk -h",
+   "terminal": true,
+   "icon": "kali-binwalk",
+   "category": "kali-forensics",
+   "desktop": "kali-binwalk.desktop"
+  },
+  {
+   "name": "binwalk3",
+   "comment": "tool library for analyzing binary blobs and executable code",
+   "exec": "binwalk3 -h",
+   "terminal": true,
+   "icon": "kali-binwalk3",
+   "category": "kali-forensics",
+   "desktop": "kali-binwalk3.desktop"
+  },
+  {
+   "name": "blkcalc",
+   "comment": "Converts between unallocated disk unit numbers and regular disk unit numbers.",
+   "exec": "blkcalc",
+   "terminal": true,
+   "icon": "kali-blkcalc",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-blkcalc.desktop"
+  },
+  {
+   "name": "blkcat",
+   "comment": "Display the contents of file system data unit in a disk image.",
+   "exec": "blkcat",
+   "terminal": true,
+   "icon": "kali-blkcat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-blkcat.desktop"
+  },
+  {
+   "name": "blkls",
+   "comment": "List or output file system data units.",
+   "exec": "blkls",
+   "terminal": true,
+   "icon": "kali-blkls",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-blkls.desktop"
+  },
+  {
+   "name": "blkstat",
+   "comment": "Display details of a file system data unit (i.e. block or sector)",
+   "exec": "blkstat",
+   "terminal": true,
+   "icon": "kali-blkstat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-blkstat.desktop"
+  },
+  {
+   "name": "bloodhound-python",
+   "comment": "ingestor for BloodHound, based on Impacket (Python 3)",
+   "exec": "bloodhound-python -h",
+   "terminal": true,
+   "icon": "kali-bloodhound-python",
+   "category": "kali-active-directory",
+   "desktop": "kali-bloodhound-python.desktop"
+  },
+  {
+   "name": "Kali Bugs",
+   "comment": "The Kali Linux bug tracker",
+   "exec": "x-www-browser https://bugs.kali.org/",
+   "terminal": false,
+   "icon": "kali-bugs",
+   "category": "kali-kali-offsec-links",
+   "desktop": "kali-bugs.desktop"
+  },
+  {
+   "name": "bulk_extractor",
+   "comment": "Scans a disk image for regular expressions and other content.",
+   "exec": "bulk_extractor -h",
+   "terminal": true,
+   "icon": "kali-bulk_extractor",
+   "category": "kali-forensics",
+   "desktop": "kali-bulk_extractor.desktop"
+  },
+  {
+   "name": "bully",
+   "comment": "Implementation of the WPS brute force attack, written in C",
+   "exec": "bully -h",
+   "terminal": true,
+   "icon": "kali-bully",
+   "category": "kali-wifi-credential-access",
+   "desktop": "kali-bully.desktop"
+  },
+  {
+   "name": "burpsuite",
+   "comment": "platform for security testing of web applications",
+   "exec": "burpsuite",
+   "terminal": false,
+   "icon": "kali-burpsuite",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-burpsuite.desktop"
+  },
+  {
+   "name": "cadaver",
+   "comment": "A command-line WebDAV client for Unix.",
+   "exec": "cadaver",
+   "terminal": true,
+   "icon": "kali-cadaver",
+   "category": "kali-application-layer-protocol",
+   "desktop": "kali-cadaver.desktop"
+  },
+  {
+   "name": "cewl",
+   "comment": "Custom word list generator",
+   "exec": "cewl -h",
+   "terminal": true,
+   "icon": "kali-cewl",
+   "category": "kali-password-profiling-wordlists",
+   "desktop": "kali-cewl.desktop"
+  },
+  {
+   "name": "chntpw",
+   "comment": "Utility to overwrite passwords of Windows systems",
+   "exec": "chntpw -h",
+   "terminal": true,
+   "icon": "kali-chntpw",
+   "category": "kali-os-credential-dumping",
+   "desktop": "kali-chntpw.desktop"
+  },
+  {
+   "name": "clang++",
+   "comment": "C, C++ and Objective-C compiler (LLVM based), clang binary",
+   "exec": "clang++ --help",
+   "terminal": true,
+   "icon": "kali-clang++",
+   "category": "kali-resource-development",
+   "desktop": "kali-clang++.desktop"
+  },
+  {
+   "name": "clang",
+   "comment": "The Clang C, C++, and Objective-C compiler",
+   "exec": "clang --help",
+   "terminal": true,
+   "icon": "kali-clang",
+   "category": "kali-resource-development",
+   "desktop": "kali-clang.desktop"
+  },
+  {
+   "name": "commix",
+   "comment": "Automated All-in-One OS Command Injection and Exploitation Tool",
+   "exec": "commix --wizard",
+   "terminal": true,
+   "icon": "kali-commix",
+   "category": "kali-initial-access",
+   "desktop": "kali-commix.desktop"
+  },
+  {
+   "name": "creddump7",
+   "comment": "Python tool to extract credentials and secrets from Windows registry hives",
+   "exec": "creddump7",
+   "terminal": true,
+   "icon": "kali-creddump7",
+   "category": "kali-os-credential-dumping",
+   "desktop": "kali-creddump7.desktop"
+  },
+  {
+   "name": "crunch",
+   "comment": "Generate wordlists from a character set",
+   "exec": "crunch",
+   "terminal": true,
+   "icon": "kali-crunch",
+   "category": "kali-password-profiling-wordlists",
+   "desktop": "kali-crunch.desktop"
+  },
+  {
+   "name": "cryptsetup",
+   "comment": "Utility for configuring and managing encrypted storage devices",
+   "exec": "cryptsetup --help",
+   "terminal": true,
+   "icon": "kali-cryptsetup",
+   "category": "kali-protect",
+   "desktop": "kali-cryptsetup.desktop"
+  },
+  {
+   "name": "cutycapt",
+   "comment": "Utility to capture WebKit's rendering of a web page",
+   "exec": "cutycapt --help",
+   "terminal": true,
+   "icon": "kali-cutycapt",
+   "category": "kali-reporting-tools",
+   "desktop": "kali-cutycapt.desktop"
+  },
+  {
+   "name": "d2j-dex2jar",
+   "comment": "Tools to work with android .dex and java .class files",
+   "exec": "d2j-dex2jar -h",
+   "terminal": true,
+   "icon": "kali-d2j-dex2jar",
+   "category": "kali-resource-development",
+   "desktop": "kali-d2j-dex2jar.desktop"
+  },
+  {
+   "name": "davtest",
+   "comment": "Testing tool for WebDAV servers",
+   "exec": "davtest",
+   "terminal": true,
+   "icon": "kali-davtest",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-davtest.desktop"
+  },
+  {
+   "name": "dbd",
+   "comment": "Netcat clone with encryption",
+   "exec": "dbd -h",
+   "terminal": true,
+   "icon": "kali-dbd",
+   "category": "kali-non-application-layer-protocol",
+   "desktop": "kali-dbd.desktop"
+  },
+  {
+   "name": "dirb",
+   "comment": "Web Content Scanner",
+   "exec": "dirb",
+   "terminal": true,
+   "icon": "kali-dirb",
+   "category": "kali-web-scanning",
+   "desktop": "kali-dirb.desktop"
+  },
+  {
+   "name": "dirbuster",
+   "comment": "Web server directory brute-forcer",
+   "exec": "dirbuster",
+   "terminal": false,
+   "icon": "kali-dirbuster",
+   "category": "kali-web-scanning",
+   "desktop": "kali-dirbuster.desktop"
+  },
+  {
+   "name": "dmitry",
+   "comment": "Deepmagic Information Gathering Tool",
+   "exec": "dmitry",
+   "terminal": true,
+   "icon": "kali-dmitry",
+   "category": "kali-network-information",
+   "desktop": "kali-dmitry.desktop"
+  },
+  {
+   "name": "dns-rebind",
+   "comment": "DNS rebinding tool",
+   "exec": "dns-rebind",
+   "terminal": true,
+   "icon": "kali-dns-rebind",
+   "category": "kali-initial-access",
+   "desktop": "kali-dns-rebind.desktop"
+  },
+  {
+   "name": "dns2tcpc",
+   "comment": "A tunneling tool that encapsulate TCP traffic over DNS.",
+   "exec": "dns2tcpc",
+   "terminal": true,
+   "icon": "kali-dns2tcpc",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-dns2tcpc.desktop"
+  },
+  {
+   "name": "dns2tcpd",
+   "comment": "A tunneling tool that encapsulate TCP traffic over DNS.",
+   "exec": "dns2tcpd",
+   "terminal": true,
+   "icon": "kali-dns2tcpd",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-dns2tcpd.desktop"
+  },
+  {
+   "name": "dnschef",
+   "comment": "DNS proxy for penetration testers",
+   "exec": "dnschef -h",
+   "terminal": true,
+   "icon": "kali-dnschef",
+   "category": "kali-network-sniffing",
+   "desktop": "kali-dnschef.desktop"
+  },
+  {
+   "name": "dnsenum",
+   "comment": "- multithread script to enumerate information on a domain and to discover non-contiguous IP blocks",
+   "exec": "dnsenum -h",
+   "terminal": true,
+   "icon": "kali-dnsenum",
+   "category": "kali-network-information-dns",
+   "desktop": "kali-dnsenum.desktop"
+  },
+  {
+   "name": "dnsmap",
+   "comment": "Scan for subdomains using bruteforcing techniques",
+   "exec": "dnsmap",
+   "terminal": true,
+   "icon": "kali-dnsmap",
+   "category": "kali-network-information-dns",
+   "desktop": "kali-dnsmap.desktop"
+  },
+  {
+   "name": "dnsrecon",
+   "comment": "DNS Enumeration and Scanning Tool",
+   "exec": "dnsrecon -h",
+   "terminal": true,
+   "icon": "kali-dnsrecon",
+   "category": "kali-network-information-dns",
+   "desktop": "kali-dnsrecon.desktop"
+  },
+  {
+   "name": "Kali Docs",
+   "comment": "Official Kali Linux documentation website",
+   "exec": "x-www-browser https://www.kali.org/docs/",
+   "terminal": false,
+   "icon": "kali-docs",
+   "category": "kali-kali-offsec-links",
+   "desktop": "kali-docs.desktop"
+  },
+  {
+   "name": "dsniff",
+   "comment": "Password sniffer",
+   "exec": "dsniff -h",
+   "terminal": true,
+   "icon": "kali-dsniff",
+   "category": "kali-network-sniffing",
+   "desktop": "kali-dsniff.desktop"
+  },
+  {
+   "name": "enum4linux-ng",
+   "comment": "Next generation version of enum4linux",
+   "exec": "enum4linux-ng -h",
+   "terminal": true,
+   "icon": "kali-enum4linux-ng",
+   "category": "kali-network-share-discovery",
+   "desktop": "kali-enum4linux-ng.desktop"
+  },
+  {
+   "name": "enum4linux",
+   "comment": "Enumerates info from Windows and Samba systems",
+   "exec": "enum4linux -h",
+   "terminal": true,
+   "icon": "kali-enum4linux",
+   "category": "kali-network-share-discovery",
+   "desktop": "kali-enum4linux.desktop"
+  },
+  {
+   "name": "evil-winrm",
+   "comment": "ultimate WinRM shell for hacking/pentesting",
+   "exec": "evil-winrm -h",
+   "terminal": true,
+   "icon": "kali-evil-winrm",
+   "category": "kali-pass-the-hash",
+   "desktop": "kali-evil-winrm.desktop"
+  },
+  {
+   "name": "exe2hex",
+   "comment": "Convert EXE to bat",
+   "exec": "exe2hex -h",
+   "terminal": true,
+   "icon": "kali-exe2hex",
+   "category": "kali-defense-evasion",
+   "desktop": "kali-exe2hex.desktop"
+  },
+  {
+   "name": "eyewitness",
+   "comment": "Rapid web application triage tool",
+   "exec": "eyewitness -h",
+   "terminal": true,
+   "icon": "kali-eyewitness",
+   "category": "kali-reporting-tools",
+   "desktop": "kali-eyewitness.desktop"
+  },
+  {
+   "name": "faraday-start",
+   "comment": "Collaborative Penetration Test IDE",
+   "exec": "faraday-start",
+   "terminal": true,
+   "icon": "kali-faraday-start",
+   "category": "kali-reporting-tools",
+   "desktop": "kali-faraday-start.desktop"
+  },
+  {
+   "name": "faraday-stop",
+   "comment": "Collaborative Penetration Test IDE",
+   "exec": "faraday-stop",
+   "terminal": true,
+   "icon": "kali-faraday-stop",
+   "category": "kali-system-services",
+   "desktop": "kali-faraday-stop.desktop"
+  },
+  {
+   "name": "fern-wifi-cracker",
+   "comment": "Automated Wi-Fi cracker",
+   "exec": "pkexec fern-wifi-cracker",
+   "terminal": false,
+   "icon": "kali-fern-wifi-cracker",
+   "category": "kali-wifi-credential-access",
+   "desktop": "kali-fern-wifi-cracker.desktop"
+  },
+  {
+   "name": "feroxbuster",
+   "comment": "Manual page for feroxbuster 2.13.1",
+   "exec": "feroxbuster -h",
+   "terminal": true,
+   "icon": "kali-feroxbuster",
+   "category": "kali-web-scanning",
+   "desktop": "kali-feroxbuster.desktop"
+  },
+  {
+   "name": "ffind",
+   "comment": "Finds the name of the file or directory using a given inode",
+   "exec": "ffind",
+   "terminal": true,
+   "icon": "kali-ffind",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-ffind.desktop"
+  },
+  {
+   "name": "ffuf",
+   "comment": "Fast web fuzzer written in Go",
+   "exec": "ffuf -h",
+   "terminal": true,
+   "icon": "kali-ffuf",
+   "category": "kali-web-scanning",
+   "desktop": "kali-ffuf.desktop"
+  },
+  {
+   "name": "fierce",
+   "comment": "DNS scanner that helps locate non-contiguous IP space and hostnames against specified domains.",
+   "exec": "fierce -h",
+   "terminal": true,
+   "icon": "kali-fierce",
+   "category": "kali-remote-system-discovery",
+   "desktop": "kali-fierce.desktop"
+  },
+  {
+   "name": "fls",
+   "comment": "List file and directory names in a disk image.",
+   "exec": "fls",
+   "terminal": true,
+   "icon": "kali-fls",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-fls.desktop"
+  },
+  {
+   "name": "foremost",
+   "comment": "Recover files using their headers, footers, and data structures",
+   "exec": "foremost -h",
+   "terminal": true,
+   "icon": "kali-foremost",
+   "category": "kali-forensic-carving-tools",
+   "desktop": "kali-foremost.desktop"
+  },
+  {
+   "name": "Kali Forums",
+   "comment": "Get community support on forums",
+   "exec": "x-www-browser https://forums.kali.org/",
+   "terminal": false,
+   "icon": "kali-forums",
+   "category": "kali-kali-offsec-links",
+   "desktop": "kali-forums.desktop"
+  },
+  {
+   "name": "fping",
+   "comment": "Send ICMP ECHO_REQUEST packets to network hosts",
+   "exec": "fping -h",
+   "terminal": true,
+   "icon": "kali-fping",
+   "category": "kali-remote-system-discovery",
+   "desktop": "kali-fping.desktop"
+  },
+  {
+   "name": "fsstat",
+   "comment": "Display general details of a file system",
+   "exec": "fsstat",
+   "terminal": true,
+   "icon": "kali-fsstat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-fsstat.desktop"
+  },
+  {
+   "name": "generic_chunked",
+   "comment": "Network protocol fuzzer",
+   "exec": "generic_chunked",
+   "terminal": true,
+   "icon": "kali-generic_chunked",
+   "category": "kali-resource-development",
+   "desktop": "kali-generic_chunked.desktop"
+  },
+  {
+   "name": "generic_listen_tcp",
+   "comment": "Network protocol fuzzer",
+   "exec": "generic_listen_tcp",
+   "terminal": true,
+   "icon": "kali-generic_listen_tcp",
+   "category": "kali-resource-development",
+   "desktop": "kali-generic_listen_tcp.desktop"
+  },
+  {
+   "name": "generic_send_tcp",
+   "comment": "Network protocol fuzzer",
+   "exec": "generic_send_tcp",
+   "terminal": true,
+   "icon": "kali-generic_send_tcp",
+   "category": "kali-resource-development",
+   "desktop": "kali-generic_send_tcp.desktop"
+  },
+  {
+   "name": "generic_send_udp",
+   "comment": "Network protocol fuzzer",
+   "exec": "generic_send_udp",
+   "terminal": true,
+   "icon": "kali-generic_send_udp",
+   "category": "kali-resource-development",
+   "desktop": "kali-generic_send_udp.desktop"
+  },
+  {
+   "name": "ghidra",
+   "comment": "Software Reverse Engineering Framework",
+   "exec": "ghidra",
+   "terminal": false,
+   "icon": "kali-ghidra",
+   "category": "kali-resource-development",
+   "desktop": "kali-ghidra.desktop"
+  },
+  {
+   "name": "gobuster",
+   "comment": "Directory/file, DNS and virtual host brute-forcing tool written in Go",
+   "exec": "gobuster help",
+   "terminal": true,
+   "icon": "kali-gobuster",
+   "category": "kali-web-scanning",
+   "desktop": "kali-gobuster.desktop"
+  },
+  {
+   "name": "gophish-start",
+   "comment": "Open-Source Phishing Toolkit",
+   "exec": "gophish-start",
+   "terminal": true,
+   "icon": "kali-gophish-start",
+   "category": "kali-initial-access",
+   "desktop": "kali-gophish-start.desktop"
+  },
+  {
+   "name": "gophish-stop",
+   "comment": "Open-Source Phishing Toolkit",
+   "exec": "gophish-stop",
+   "terminal": true,
+   "icon": "kali-gophish-stop",
+   "category": "kali-system-services",
+   "desktop": "kali-gophish-stop.desktop"
+  },
+  {
+   "name": "hackrf_info",
+   "comment": "Probe device and show configuration",
+   "exec": "hackrf_info",
+   "terminal": true,
+   "icon": "kali-menu",
+   "category": "kali-radio-frequency",
+   "desktop": "kali-hackrf_info.desktop"
+  },
+  {
+   "name": "hash-identifier",
+   "comment": "Tool to identify hash types",
+   "exec": "hash-identifier",
+   "terminal": true,
+   "icon": "kali-hash-identifier",
+   "category": "kali-hash-identification",
+   "desktop": "kali-hash-identifier.desktop"
+  },
+  {
+   "name": "hashcat",
+   "comment": "Advanced CPU-based password recovery utility",
+   "exec": "hashcat -h",
+   "terminal": true,
+   "icon": "kali-hashcat",
+   "category": "kali-password-cracking",
+   "desktop": "kali-hashcat.desktop"
+  },
+  {
+   "name": "hashdeep",
+   "comment": "Compute, compare, or audit multiple message digests",
+   "exec": "hashdeep -h",
+   "terminal": true,
+   "icon": "kali-hashdeep",
+   "category": "kali-forensics",
+   "desktop": "kali-hashdeep.desktop"
+  },
+  {
+   "name": "hashid",
+   "comment": "Identify the different types of hashes used to encrypt data",
+   "exec": "hashid -h",
+   "terminal": true,
+   "icon": "kali-hashid",
+   "category": "kali-hash-identification",
+   "desktop": "kali-hashid.desktop"
+  },
+  {
+   "name": "hfind",
+   "comment": "Lookup a hash value in a hash database",
+   "exec": "hfind",
+   "terminal": true,
+   "icon": "kali-hfind",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-hfind.desktop"
+  },
+  {
+   "name": "hping3",
+   "comment": "Send (almost) arbitrary TCP/IP packets to network hosts",
+   "exec": "hping3 -h",
+   "terminal": true,
+   "icon": "kali-hping3",
+   "category": "kali-remote-system-discovery",
+   "desktop": "kali-hping3.desktop"
+  },
+  {
+   "name": "hydra",
+   "comment": "A very fast network logon cracker which supports many different services",
+   "exec": "/usr/share/kali-menu/helper-scripts/hydra.sh",
+   "terminal": true,
+   "icon": "kali-hydra",
+   "category": "kali-brute-force",
+   "desktop": "kali-hydra.desktop"
+  },
+  {
+   "name": "icat",
+   "comment": "Output the contents of a file based on its inode number.",
+   "exec": "icat",
+   "terminal": true,
+   "icon": "kali-icat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-icat.desktop"
+  },
+  {
+   "name": "ifind",
+   "comment": "Find the meta-data structure that has allocated a given disk unit or file name.",
+   "exec": "ifind",
+   "terminal": true,
+   "icon": "kali-ifind",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-ifind.desktop"
+  },
+  {
+   "name": "ike-scan",
+   "comment": "Discover and fingerprint IKE hosts (IPsec VPN servers)",
+   "exec": "ike-scan -h",
+   "terminal": true,
+   "icon": "kali-ike-scan",
+   "category": "kali-network-service-discovery",
+   "desktop": "kali-ike-scan.desktop"
+  },
+  {
+   "name": "ils",
+   "comment": "List inode information",
+   "exec": "ils",
+   "terminal": true,
+   "icon": "kali-ils",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-ils.desktop"
+  },
+  {
+   "name": "img_cat",
+   "comment": "Output contents of an image file.",
+   "exec": "img_cat",
+   "terminal": true,
+   "icon": "kali-img_cat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-img_cat.desktop"
+  },
+  {
+   "name": "img_stat",
+   "comment": "Display details of an image file",
+   "exec": "img_stat",
+   "terminal": true,
+   "icon": "kali-img_stat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-img_stat.desktop"
+  },
+  {
+   "name": "impacket-mssqlclient",
+   "comment": "Python3 module to easily build and dissect network protocols",
+   "exec": "impacket-mssqlclient -h",
+   "terminal": true,
+   "icon": "kali-impacket-mssqlclient",
+   "category": "kali-databases",
+   "desktop": "kali-impacket-mssqlclient.desktop"
+  },
+  {
+   "name": "impacket-psexec",
+   "comment": "Python3 module to easily build and dissect network protocols",
+   "exec": "impacket-psexec -h",
+   "terminal": true,
+   "icon": "kali-impacket-psexec",
+   "category": "kali-lateral-movement",
+   "desktop": "kali-impacket-psexec.desktop"
+  },
+  {
+   "name": "impacket-scripts",
+   "comment": "Links to useful impacket scripts examples",
+   "exec": "/usr/share/kali-menu/helper-scripts/impacket-scripts.sh",
+   "terminal": true,
+   "icon": "kali-impacket-scripts",
+   "category": "kali-pass-the-hash",
+   "desktop": "kali-impacket-scripts.desktop"
+  },
+  {
+   "name": "impacket-smbexec",
+   "comment": "Python3 module to easily build and dissect network protocols",
+   "exec": "impacket-smbexec -h",
+   "terminal": true,
+   "icon": "kali-impacket-smbexec",
+   "category": "kali-lateral-movement",
+   "desktop": "kali-impacket-smbexec.desktop"
+  },
+  {
+   "name": "impacket-smbserver",
+   "comment": "Python3 module to easily build and dissect network protocols",
+   "exec": "impacket-smbserver -h",
+   "terminal": true,
+   "icon": "kali-impacket-smbserver",
+   "category": "kali-exfiltration",
+   "desktop": "kali-impacket-smbserver.desktop"
+  },
+  {
+   "name": "iodine-client-start",
+   "comment": "Start an iodine IPv4-over-DNS tunnel",
+   "exec": "iodine-client-start",
+   "terminal": true,
+   "icon": "kali-iodine-client-start",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-iodine-client-start.desktop"
+  },
+  {
+   "name": "istat",
+   "comment": "Display details of a meta-data structure (i.e. inode)",
+   "exec": "istat",
+   "terminal": true,
+   "icon": "kali-istat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-istat.desktop"
+  },
+  {
+   "name": "jadx-gui",
+   "comment": "Dex to Java decompiler",
+   "exec": "jadx-gui",
+   "terminal": false,
+   "icon": "kali-jadx-gui",
+   "category": "kali-resource-development",
+   "desktop": "kali-jadx-gui.desktop"
+  },
+  {
+   "name": "jcat",
+   "comment": "Show the contents of a block in the file system journal.",
+   "exec": "jcat",
+   "terminal": true,
+   "icon": "kali-jcat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-jcat.desktop"
+  },
+  {
+   "name": "jls",
+   "comment": "List the contents of a file system journal",
+   "exec": "jls",
+   "terminal": true,
+   "icon": "kali-jls",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-jls.desktop"
+  },
+  {
+   "name": "john",
+   "comment": "A tool to find weak passwords of your users",
+   "exec": "/usr/share/kali-menu/helper-scripts/john.sh",
+   "terminal": true,
+   "icon": "kali-john",
+   "category": "kali-password-cracking",
+   "desktop": "kali-john.desktop"
+  },
+  {
+   "name": "kismet",
+   "comment": "Wireless sniffer and monitor",
+   "exec": "kismet -h",
+   "terminal": true,
+   "icon": "kali-kismet",
+   "category": "kali-wifi",
+   "desktop": "kali-kismet.desktop"
+  },
+  {
+   "name": "laudanum",
+   "comment": "Collection of injectable web files",
+   "exec": "laudanum",
+   "terminal": true,
+   "icon": "kali-laudanum",
+   "category": "kali-persistence",
+   "desktop": "kali-laudanum.desktop"
+  },
+  {
+   "name": "lbd",
+   "comment": "Load balancer detector",
+   "exec": "lbd",
+   "terminal": true,
+   "icon": "kali-lbd",
+   "category": "kali-web-scanning",
+   "desktop": "kali-lbd.desktop"
+  },
+  {
+   "name": "legion",
+   "comment": "semi-automated network penetration testing tool",
+   "exec": "pkexec legion",
+   "terminal": false,
+   "icon": "kali-legion",
+   "category": "kali-network-information",
+   "desktop": "kali-legion.desktop"
+  },
+  {
+   "name": "linpeas",
+   "comment": "Privilege Escalation Awesome Scripts SUITE",
+   "exec": "linpeas",
+   "terminal": true,
+   "icon": "kali-linpeas",
+   "category": "kali-privilege-escalation",
+   "desktop": "kali-linpeas.desktop"
+  },
+  {
+   "name": "macchanger",
+   "comment": "MAC Changer",
+   "exec": "macchanger -h",
+   "terminal": true,
+   "icon": "kali-macchanger",
+   "category": "kali-defense-evasion",
+   "desktop": "kali-macchanger.desktop"
+  },
+  {
+   "name": "mactime",
+   "comment": "Create an ASCII time line of file activity",
+   "exec": "mactime",
+   "terminal": true,
+   "icon": "kali-mactime",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-mactime.desktop"
+  },
+  {
+   "name": "magicrescue",
+   "comment": "Scans a block device and extracts known file types by looking at magic bytes.",
+   "exec": "magicrescue",
+   "terminal": true,
+   "icon": "kali-magicrescue",
+   "category": "kali-forensic-carving-tools",
+   "desktop": "kali-magicrescue.desktop"
+  },
+  {
+   "name": "maltego (installer)",
+   "comment": "Open source intelligence and forensics application",
+   "exec": "/usr/share/kali-menu/install-packages maltego",
+   "terminal": true,
+   "icon": "kali-maltego",
+   "category": "kali-reconnaissance",
+   "desktop": "kali-maltego-installer.desktop"
+  },
+  {
+   "name": "masscan",
+   "comment": "Fast scan of the Internet",
+   "exec": "masscan --help",
+   "terminal": true,
+   "icon": "kali-masscan",
+   "category": "kali-network-service-discovery",
+   "desktop": "kali-masscan.desktop"
+  },
+  {
+   "name": "medusa",
+   "comment": "Parallel Network Login Auditor",
+   "exec": "medusa",
+   "terminal": true,
+   "icon": "kali-medusa",
+   "category": "kali-brute-force",
+   "desktop": "kali-medusa.desktop"
+  },
+  {
+   "name": "metasploit-framework",
+   "comment": "Framework for exploit development and vulnerability research",
+   "exec": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+   "terminal": true,
+   "icon": "kali-metasploit-framework",
+   "category": "kali-initial-access",
+   "desktop": "kali-metasploit-framework.desktop"
+  },
+  {
+   "name": "mfoc",
+   "comment": "MIFARE Classic offline cracker",
+   "exec": "mfoc -h",
+   "terminal": true,
+   "icon": "kali-mfoc",
+   "category": "kali-nfc",
+   "desktop": "kali-mfoc.desktop"
+  },
+  {
+   "name": "mimikatz",
+   "comment": "Uses admin rights on Windows to display passwords in plaintext",
+   "exec": "mimikatz",
+   "terminal": true,
+   "icon": "kali-mimikatz",
+   "category": "kali-pass-the-hash",
+   "desktop": "kali-mimikatz.desktop"
+  },
+  {
+   "name": "miredo",
+   "comment": "Teredo IPv6 tunneling for Unix",
+   "exec": "miredo -h",
+   "terminal": true,
+   "icon": "kali-miredo",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-miredo.desktop"
+  },
+  {
+   "name": "mitmproxy",
+   "comment": "SSL-capable man-in-the-middle HTTP proxy",
+   "exec": "mitmproxy -h",
+   "terminal": true,
+   "icon": "kali-mitmproxy",
+   "category": "kali-collection",
+   "desktop": "kali-mitmproxy.desktop"
+  },
+  {
+   "name": "mmcat",
+   "comment": "Output the contents of a partition to stdout",
+   "exec": "mmcat",
+   "terminal": true,
+   "icon": "kali-mmcat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-mmcat.desktop"
+  },
+  {
+   "name": "mmls",
+   "comment": "Display the partition layout of a volume system (partition tables)",
+   "exec": "mmls",
+   "terminal": true,
+   "icon": "kali-mmls",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-mmls.desktop"
+  },
+  {
+   "name": "mmstat",
+   "comment": "Display details about the volume system (partition tables)",
+   "exec": "mmstat",
+   "terminal": true,
+   "icon": "kali-mmstat",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-mmstat.desktop"
+  },
+  {
+   "name": "msf-nasm_shell",
+   "comment": "Framework for exploit development and vulnerability research",
+   "exec": "msf-nasm_shell",
+   "terminal": true,
+   "icon": "kali-msf-nasm_shell",
+   "category": "kali-resource-development",
+   "desktop": "kali-msf-nasm_shell.desktop"
+  },
+  {
+   "name": "msfpc",
+   "comment": "MSFvenom Payload Creator (MSFPC)",
+   "exec": "msfpc",
+   "terminal": true,
+   "icon": "kali-msfpc",
+   "category": "kali-resource-development",
+   "desktop": "kali-msfpc.desktop"
+  },
+  {
+   "name": "msfvenom",
+   "comment": "Payload Generator and Encoder",
+   "exec": "msfvenom -h",
+   "terminal": true,
+   "icon": "kali-msfvenom",
+   "category": "kali-resource-development",
+   "desktop": "kali-msfvenom.desktop"
+  },
+  {
+   "name": "mysql",
+   "comment": "The MariaDB command-line tool (mysql is now a symlink to mariadb)",
+   "exec": "mysql -h",
+   "terminal": true,
+   "icon": "kali-mysql",
+   "category": "kali-databases",
+   "desktop": "kali-mysql.desktop"
+  },
+  {
+   "name": "nbtscan",
+   "comment": "Scan networks for NetBIOS name information",
+   "exec": "nbtscan",
+   "terminal": true,
+   "icon": "kali-nbtscan",
+   "category": "kali-network-share-discovery",
+   "desktop": "kali-nbtscan.desktop"
+  },
+  {
+   "name": "ncrack",
+   "comment": "Network authentication cracking tool",
+   "exec": "ncrack -h",
+   "terminal": true,
+   "icon": "kali-ncrack",
+   "category": "kali-brute-force",
+   "desktop": "kali-ncrack.desktop"
+  },
+  {
+   "name": "netcat",
+   "comment": "TCP/IP swiss army knife",
+   "exec": "netcat -h",
+   "terminal": true,
+   "icon": "kali-netcat",
+   "category": "kali-non-application-layer-protocol",
+   "desktop": "kali-netcat.desktop"
+  },
+  {
+   "name": "netdiscover",
+   "comment": "Active/passive ARP reconnaissance tool",
+   "exec": "netdiscover -h",
+   "terminal": true,
+   "icon": "kali-netdiscover",
+   "category": "kali-system-network-configuration-discovery",
+   "desktop": "kali-netdiscover.desktop"
+  },
+  {
+   "name": "netexec",
+   "comment": "Network Execution Tool",
+   "exec": "netexec -h",
+   "terminal": true,
+   "icon": "kali-netexec",
+   "category": "kali-pass-the-hash",
+   "desktop": "kali-netexec.desktop"
+  },
+  {
+   "name": "NetHunter",
+   "comment": "Penetration testing tools on mobile devices",
+   "exec": "x-www-browser https://www.kali.org/kali-nethunter/",
+   "terminal": false,
+   "icon": "kali-nethunter",
+   "category": "kali-kali-offsec-links",
+   "desktop": "kali-nethunter.desktop"
+  },
+  {
+   "name": "netmask",
+   "comment": "A netmask generation and conversion program",
+   "exec": "netmask -h",
+   "terminal": true,
+   "icon": "kali-netmask",
+   "category": "kali-system-network-configuration-discovery",
+   "desktop": "kali-netmask.desktop"
+  },
+  {
+   "name": "netsniff-ng",
+   "comment": "The packet sniffing beast",
+   "exec": "netsniff-ng -h",
+   "terminal": true,
+   "icon": "kali-netsniff-ng",
+   "category": "kali-network-sniffing",
+   "desktop": "kali-netsniff-ng.desktop"
+  },
+  {
+   "name": "nfc-list",
+   "comment": "List NFC targets",
+   "exec": "nfc-list -h",
+   "terminal": true,
+   "icon": "kali-menu",
+   "category": "kali-nfc",
+   "desktop": "kali-nfc-list.desktop"
+  },
+  {
+   "name": "nfc-mfclassic",
+   "comment": "MIFARE Classic command line tool",
+   "exec": "nfc-mfclassic",
+   "terminal": true,
+   "icon": "kali-menu",
+   "category": "kali-nfc",
+   "desktop": "kali-nfc-mfclassic.desktop"
+  },
+  {
+   "name": "nikto",
+   "comment": "Scan web server for known vulnerabilities",
+   "exec": "nikto --Help",
+   "terminal": true,
+   "icon": "kali-nikto",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-nikto.desktop"
+  },
+  {
+   "name": "nmap",
+   "comment": "Network exploration tool and security / port scanner",
+   "exec": "nmap -h",
+   "terminal": true,
+   "icon": "kali-nmap",
+   "category": "kali-network-information",
+   "desktop": "kali-nmap.desktop"
+  },
+  {
+   "name": "nuclei",
+   "comment": "Fast and customizable vulnerability scanner based on simple YAML based DSL",
+   "exec": "nuclei -h",
+   "terminal": true,
+   "icon": "kali-nuclei",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-nuclei.desktop"
+  },
+  {
+   "name": "onesixtyone",
+   "comment": "Fast and simple SNMP scanner",
+   "exec": "onesixtyone",
+   "terminal": true,
+   "icon": "kali-onesixtyone",
+   "category": "kali-snmp",
+   "desktop": "kali-onesixtyone.desktop"
+  },
+  {
+   "name": "openocd",
+   "comment": "A free and open on-chip debugging, in-system programming and boundary-scan testing tool for ARM and MIPS systems",
+   "exec": "openocd -h",
+   "terminal": true,
+   "icon": "kali-openocd",
+   "category": "kali-resource-development",
+   "desktop": "kali-openocd.desktop"
+  },
+  {
+   "name": "ophcrack-cli",
+   "comment": "A Microsoft Windows password cracker using rainbow tables.",
+   "exec": "ophcrack-cli -h",
+   "terminal": true,
+   "icon": "kali-ophcrack-cli",
+   "category": "kali-password-cracking",
+   "desktop": "kali-ophcrack-cli.desktop"
+  },
+  {
+   "name": "passing-the-hash",
+   "comment": "Patched tools to use password hashes as authentication input",
+   "exec": "/usr/share/kali-menu/helper-scripts/passing-the-hash.sh",
+   "terminal": true,
+   "icon": "kali-passing-the-hash",
+   "category": "kali-pass-the-hash",
+   "desktop": "kali-passing-the-hash.desktop"
+  },
+  {
+   "name": "patator",
+   "comment": "Multi-purpose brute-forcer",
+   "exec": "patator",
+   "terminal": true,
+   "icon": "kali-patator",
+   "category": "kali-brute-force",
+   "desktop": "kali-patator.desktop"
+  },
+  {
+   "name": "pdf-parser",
+   "comment": "Parses PDF files to identify fundamental elements",
+   "exec": "pdf-parser -h",
+   "terminal": true,
+   "icon": "kali-pdf-parser",
+   "category": "kali-pdf-forensics-tools",
+   "desktop": "kali-pdf-parser.desktop"
+  },
+  {
+   "name": "pdfid",
+   "comment": "Scans PDF files for certain PDF keywords",
+   "exec": "pdfid -h",
+   "terminal": true,
+   "icon": "kali-pdfid",
+   "category": "kali-pdf-forensics-tools",
+   "desktop": "kali-pdfid.desktop"
+  },
+  {
+   "name": "peass",
+   "comment": "Privilege Escalation Awesome Scripts SUITE",
+   "exec": "peass",
+   "terminal": true,
+   "icon": "kali-peass",
+   "category": "kali-privilege-escalation",
+   "desktop": "kali-peass.desktop"
+  },
+  {
+   "name": "photorec",
+   "comment": "Recover lost files from harddisk, digital camera and cdrom",
+   "exec": "photorec -h",
+   "terminal": true,
+   "icon": "kali-photorec",
+   "category": "kali-forensic-carving-tools",
+   "desktop": "kali-photorec.desktop"
+  },
+  {
+   "name": "pipal",
+   "comment": "Statistical analysis on password dumps",
+   "exec": "pipal -h",
+   "terminal": true,
+   "icon": "kali-pipal",
+   "category": "kali-password-profiling-wordlists",
+   "desktop": "kali-pipal.desktop"
+  },
+  {
+   "name": "pixiewps",
+   "comment": "Offline Wi-Fi Protected Setup bruteforce tool",
+   "exec": "pixiewps --help",
+   "terminal": true,
+   "icon": "kali-pixiewps",
+   "category": "kali-wifi-credential-access",
+   "desktop": "kali-pixiewps.desktop"
+  },
+  {
+   "name": "powershell-empire",
+   "comment": "PowerShell and Python post-exploitation agent",
+   "exec": "powershell-empire -h",
+   "terminal": true,
+   "icon": "kali-powershell-empire",
+   "category": "kali-command-and-control",
+   "desktop": "kali-powershell-empire.desktop"
+  },
+  {
+   "name": "powersploit",
+   "comment": "PowerShell Post-Exploitation Framework",
+   "exec": "powersploit",
+   "terminal": true,
+   "icon": "kali-powersploit",
+   "category": "kali-execution",
+   "desktop": "kali-powersploit.desktop"
+  },
+  {
+   "name": "proxychains4",
+   "comment": "Redirect connections through proxy servers",
+   "exec": "proxychains4",
+   "terminal": true,
+   "icon": "kali-proxychains4",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-proxychains4.desktop"
+  },
+  {
+   "name": "proxytunnel",
+   "comment": "Program to tunnel a connection through a standard HTTPS proxy",
+   "exec": "proxytunnel -h",
+   "terminal": true,
+   "icon": "kali-proxytunnel",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-proxytunnel.desktop"
+  },
+  {
+   "name": "ptunnel",
+   "comment": "Tunnel TCP connections over ICMP echo request/reply packets.",
+   "exec": "ptunnel -h",
+   "terminal": true,
+   "icon": "kali-ptunnel",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-ptunnel.desktop"
+  },
+  {
+   "name": "pwnat",
+   "comment": "Proxy server that works behind both client and server NATs",
+   "exec": "pwnat -h",
+   "terminal": true,
+   "icon": "kali-pwnat",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-pwnat.desktop"
+  },
+  {
+   "name": "PowerShell",
+   "comment": "PowerShell command-line shell and .NET REPL",
+   "exec": "pwsh",
+   "terminal": true,
+   "icon": "kali-pwsh",
+   "category": "kali-services-and-other-tools",
+   "desktop": "kali-pwsh.desktop"
+  },
+  {
+   "name": "pyinstaller",
+   "comment": "Bundle a Python application and all its dependencies into a single package",
+   "exec": "pyinstaller -h",
+   "terminal": true,
+   "icon": "kali-pyinstaller",
+   "category": "kali-resource-development",
+   "desktop": "kali-pyinstaller.desktop"
+  },
+  {
+   "name": "radare2",
+   "comment": "Advanced command-line hexadecimal editor, disassembler and debugger",
+   "exec": "radare2 -h",
+   "terminal": true,
+   "icon": "kali-radare2",
+   "category": "kali-resource-development",
+   "desktop": "kali-radare2.desktop"
+  },
+  {
+   "name": "rdesktop",
+   "comment": "Remote Desktop Protocol client",
+   "exec": "rdesktop",
+   "terminal": true,
+   "icon": "kali-rdesktop",
+   "category": "kali-lateral-movement",
+   "desktop": "kali-rdesktop.desktop"
+  },
+  {
+   "name": "reaver",
+   "comment": "WPS Cracker",
+   "exec": "reaver -h",
+   "terminal": true,
+   "icon": "kali-reaver",
+   "category": "kali-wifi-credential-access",
+   "desktop": "kali-reaver.desktop"
+  },
+  {
+   "name": "recon-ng",
+   "comment": "Web Reconnaissance framework",
+   "exec": "recon-ng",
+   "terminal": true,
+   "icon": "kali-recon-ng",
+   "category": "kali-web-scanning",
+   "desktop": "kali-recon-ng.desktop"
+  },
+  {
+   "name": "recordmydesktop",
+   "comment": "Record desktop sessions to an Ogg Theora video file with Vorbis audio",
+   "exec": "recordmydesktop -h",
+   "terminal": true,
+   "icon": "kali-recordmydesktop",
+   "category": "kali-reporting-tools",
+   "desktop": "kali-recordmydesktop.desktop"
+  },
+  {
+   "name": "responder",
+   "comment": "LLMNR/NBT-NS/mDNS Poisoner",
+   "exec": "responder -h",
+   "terminal": true,
+   "icon": "kali-responder",
+   "category": "kali-credential-access",
+   "desktop": "kali-responder.desktop"
+  },
+  {
+   "name": "rizin",
+   "comment": "Advanced commandline hexadecimal editor, disassembler and debugger",
+   "exec": "rizin -h",
+   "terminal": true,
+   "icon": "kali-rizin",
+   "category": "kali-resource-development",
+   "desktop": "kali-rizin.desktop"
+  },
+  {
+   "name": "rsmangler",
+   "comment": "Wordlist mangling tool",
+   "exec": "rsmangler -h",
+   "terminal": true,
+   "icon": "kali-rsmangler",
+   "category": "kali-password-profiling-wordlists",
+   "desktop": "kali-rsmangler.desktop"
+  },
+  {
+   "name": "samdump2",
+   "comment": "Retrieves syskey and extract hashes from Windows 2k/NT/XP/Vista SAM.",
+   "exec": "samdump2 -h",
+   "terminal": true,
+   "icon": "kali-samdump2",
+   "category": "kali-os-credential-dumping",
+   "desktop": "kali-samdump2.desktop"
+  },
+  {
+   "name": "sbd",
+   "comment": "Secure backdoor for Linux and Windows",
+   "exec": "sbd -h",
+   "terminal": true,
+   "icon": "kali-sbd",
+   "category": "kali-non-application-layer-protocol",
+   "desktop": "kali-sbd.desktop"
+  },
+  {
+   "name": "scalpel",
+   "comment": "Recover files using a header/footer database",
+   "exec": "scalpel -h",
+   "terminal": true,
+   "icon": "kali-scalpel",
+   "category": "kali-forensic-carving-tools",
+   "desktop": "kali-scalpel.desktop"
+  },
+  {
+   "name": "scapy",
+   "comment": "Interactive packet manipulation tool",
+   "exec": "scapy",
+   "terminal": true,
+   "icon": "kali-scapy",
+   "category": "kali-network-sniffing",
+   "desktop": "kali-scapy.desktop"
+  },
+  {
+   "name": "scrounge-ntfs",
+   "comment": "Helps retrieve data from corrupted NTFS partitions",
+   "exec": "scrounge-ntfs -h",
+   "terminal": true,
+   "icon": "kali-scrounge-ntfs",
+   "category": "kali-forensic-carving-tools",
+   "desktop": "kali-scrounge-ntfs.desktop"
+  },
+  {
+   "name": "searchsploit",
+   "comment": "Exploit Database Archive Search",
+   "exec": "searchsploit -h",
+   "terminal": true,
+   "icon": "kali-searchsploit",
+   "category": "kali-resource-development",
+   "desktop": "kali-searchsploit.desktop"
+  },
+  {
+   "name": "setoolkit",
+   "comment": "Social-Engineer Toolkit",
+   "exec": "sudo setoolkit",
+   "terminal": true,
+   "icon": "kali-setoolkit",
+   "category": "kali-initial-access",
+   "desktop": "kali-setoolkit.desktop"
+  },
+  {
+   "name": "sigfind",
+   "comment": "Find a binary signature in a file",
+   "exec": "sigfind",
+   "terminal": true,
+   "icon": "kali-sigfind",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-sigfind.desktop"
+  },
+  {
+   "name": "skipfish",
+   "comment": "Web application security scanner",
+   "exec": "skipfish -h",
+   "terminal": true,
+   "icon": "kali-skipfish",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-skipfish.desktop"
+  },
+  {
+   "name": "smbclient",
+   "comment": "Ftp-like client to access SMB/CIFS resources on servers",
+   "exec": "smbclient",
+   "terminal": true,
+   "icon": "kali-smbclient",
+   "category": "kali-network-share-discovery",
+   "desktop": "kali-smbclient.desktop"
+  },
+  {
+   "name": "smbmap",
+   "comment": "SMB enumeration tool",
+   "exec": "smbmap -h",
+   "terminal": true,
+   "icon": "kali-smbmap",
+   "category": "kali-pass-the-hash",
+   "desktop": "kali-smbmap.desktop"
+  },
+  {
+   "name": "smtp-user-enum",
+   "comment": "Username guessing tool for the SMTP service",
+   "exec": "smtp-user-enum -h",
+   "terminal": true,
+   "icon": "kali-smtp-user-enum",
+   "category": "kali-account-discovery",
+   "desktop": "kali-smtp-user-enum.desktop"
+  },
+  {
+   "name": "snmp-check",
+   "comment": "SNMP device enumerator",
+   "exec": "snmp-check -h",
+   "terminal": true,
+   "icon": "kali-snmp-check",
+   "category": "kali-snmp",
+   "desktop": "kali-snmp-check.desktop"
+  },
+  {
+   "name": "socat",
+   "comment": "Multipurpose relay (SOcket CAT)",
+   "exec": "socat -h",
+   "terminal": true,
+   "icon": "kali-socat",
+   "category": "kali-non-application-layer-protocol",
+   "desktop": "kali-socat.desktop"
+  },
+  {
+   "name": "sorter",
+   "comment": "Sort files in an image into categories based on file type",
+   "exec": "sorter",
+   "terminal": true,
+   "icon": "kali-sorter",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-sorter.desktop"
+  },
+  {
+   "name": "spiderfoot-cli",
+   "comment": "OSINT collection and reconnaissance tool",
+   "exec": "spiderfoot-cli",
+   "terminal": true,
+   "icon": "kali-spiderfoot-cli",
+   "category": "kali-host-information",
+   "desktop": "kali-spiderfoot-cli.desktop"
+  },
+  {
+   "name": "spiderfoot",
+   "comment": "OSINT collection and reconnaissance tool",
+   "exec": "spiderfoot -h",
+   "terminal": true,
+   "icon": "kali-spiderfoot",
+   "category": "kali-host-information",
+   "desktop": "kali-spiderfoot.desktop"
+  },
+  {
+   "name": "spooftooph",
+   "comment": "Automates spoofing or cloning Bluetooth devices",
+   "exec": "spooftooph -h",
+   "terminal": true,
+   "icon": "kali-spooftooph",
+   "category": "kali-bluetooth",
+   "desktop": "kali-spooftooph.desktop"
+  },
+  {
+   "name": "sqlmap",
+   "comment": "Automatic SQL injection tool",
+   "exec": "sqlmap --wizard",
+   "terminal": true,
+   "icon": "kali-sqlmap",
+   "category": "kali-initial-access",
+   "desktop": "kali-sqlmap.desktop"
+  },
+  {
+   "name": "srch_strings",
+   "comment": "Display printable strings in files",
+   "exec": "srch_strings -h",
+   "terminal": true,
+   "icon": "kali-srch_strings",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-srch_strings.desktop"
+  },
+  {
+   "name": "ssldump",
+   "comment": "Dump SSL traffic on a network",
+   "exec": "ssldump -h",
+   "terminal": true,
+   "icon": "kali-ssldump",
+   "category": "kali-collection",
+   "desktop": "kali-ssldump.desktop"
+  },
+  {
+   "name": "sslh",
+   "comment": "Protocol demultiplexer",
+   "exec": "sslh -h",
+   "terminal": true,
+   "icon": "kali-sslh",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-sslh.desktop"
+  },
+  {
+   "name": "sslscan",
+   "comment": "Fast SSL/TLS scanner",
+   "exec": "sslscan --help",
+   "terminal": true,
+   "icon": "kali-sslscan",
+   "category": "kali-ssl-tls",
+   "desktop": "kali-sslscan.desktop"
+  },
+  {
+   "name": "sslsplit",
+   "comment": "- transparent SSL/TLS interception",
+   "exec": "sslsplit -h",
+   "terminal": true,
+   "icon": "kali-sslsplit",
+   "category": "kali-collection",
+   "desktop": "kali-sslsplit.desktop"
+  },
+  {
+   "name": "sslyze",
+   "comment": "Fast and full-featured SSL scanner",
+   "exec": "sslyze -h",
+   "terminal": true,
+   "icon": "kali-sslyze",
+   "category": "kali-ssl-tls",
+   "desktop": "kali-sslyze.desktop"
+  },
+  {
+   "name": "starkiller-start",
+   "comment": "PowerShell and Python post-exploitation agent",
+   "exec": "starkiller-start",
+   "terminal": true,
+   "icon": "kali-starkiller-start",
+   "category": "kali-command-and-control",
+   "desktop": "kali-starkiller-start.desktop"
+  },
+  {
+   "name": "starkiller-stop",
+   "comment": "PowerShell and Python post-exploitation agent",
+   "exec": "starkiller-stop",
+   "terminal": true,
+   "icon": "kali-starkiller-stop",
+   "category": "kali-system-services",
+   "desktop": "kali-starkiller-stop.desktop"
+  },
+  {
+   "name": "steghide",
+   "comment": "A steganography program",
+   "exec": "steghide -h",
+   "terminal": true,
+   "icon": "kali-steghide",
+   "category": "kali-defense-evasion",
+   "desktop": "kali-steghide.desktop"
+  },
+  {
+   "name": "stunnel4",
+   "comment": "TLS offloading and load-balancing proxy",
+   "exec": "stunnel4 -help",
+   "terminal": true,
+   "icon": "kali-stunnel4",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-stunnel4.desktop"
+  },
+  {
+   "name": "swaks",
+   "comment": "Swiss Army Knife SMTP, the all-purpose SMTP transaction tester",
+   "exec": "swaks --help",
+   "terminal": true,
+   "icon": "kali-swaks",
+   "category": "kali-smtp",
+   "desktop": "kali-swaks.desktop"
+  },
+  {
+   "name": "tailscale",
+   "comment": "secure connectivity platform",
+   "exec": "tailscale",
+   "terminal": true,
+   "icon": "kali-tailscale",
+   "category": "kali-services-and-other-tools",
+   "desktop": "kali-tailscale.desktop"
+  },
+  {
+   "name": "tcpdump",
+   "comment": "Dump traffic on a network",
+   "exec": "tcpdump -h",
+   "terminal": true,
+   "icon": "kali-tcpdump",
+   "category": "kali-network-sniffing",
+   "desktop": "kali-tcpdump.desktop"
+  },
+  {
+   "name": "tcpreplay",
+   "comment": "Replay network traffic stored in pcap files",
+   "exec": "tcpreplay -h",
+   "terminal": true,
+   "icon": "kali-tcpreplay",
+   "category": "kali-network-security-appliances",
+   "desktop": "kali-tcpreplay.desktop"
+  },
+  {
+   "name": "testdisk",
+   "comment": "Scan and repair disk partitions",
+   "exec": "testdisk -h",
+   "terminal": true,
+   "icon": "kali-testdisk",
+   "category": "kali-forensic-carving-tools",
+   "desktop": "kali-testdisk.desktop"
+  },
+  {
+   "name": "thc-pptp-bruter",
+   "comment": "THC PPTP Brute Force",
+   "exec": "thc-pptp-bruter",
+   "terminal": true,
+   "icon": "kali-thc-pptp-bruter",
+   "category": "kali-brute-force",
+   "desktop": "kali-thc-pptp-bruter.desktop"
+  },
+  {
+   "name": "theHarvester",
+   "comment": "tool for gathering e-mail accounts and subdomain names from public sources",
+   "exec": "theHarvester -h",
+   "terminal": true,
+   "icon": "kali-theHarvester",
+   "category": "kali-network-information",
+   "desktop": "kali-theHarvester.desktop"
+  },
+  {
+   "name": "Kali Tools",
+   "comment": "Discover tools available in Kali Linux",
+   "exec": "x-www-browser https://www.kali.org/tools/",
+   "terminal": false,
+   "icon": "kali-tools",
+   "category": "kali-kali-offsec-links",
+   "desktop": "kali-tools.desktop"
+  },
+  {
+   "name": "tsk_comparedir",
+   "comment": "Compare the contents of a directory with the contents of an image or local device.",
+   "exec": "tsk_comparedir",
+   "terminal": true,
+   "icon": "kali-tsk_comparedir",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-tsk_comparedir.desktop"
+  },
+  {
+   "name": "tsk_gettimes",
+   "comment": "Collect MAC times from a disk image into a body file.",
+   "exec": "tsk_gettimes",
+   "terminal": true,
+   "icon": "kali-tsk_gettimes",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-tsk_gettimes.desktop"
+  },
+  {
+   "name": "tsk_loaddb",
+   "comment": "Populate a SQLite database with metadata from a disk image",
+   "exec": "tsk_loaddb",
+   "terminal": true,
+   "icon": "kali-tsk_loaddb",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-tsk_loaddb.desktop"
+  },
+  {
+   "name": "tsk_recover",
+   "comment": "Export files from an image into a local directory",
+   "exec": "tsk_recover",
+   "terminal": true,
+   "icon": "kali-tsk_recover",
+   "category": "kali-sleuth-kit-suite",
+   "desktop": "kali-tsk_recover.desktop"
+  },
+  {
+   "name": "Kali Tweaks",
+   "comment": "Tool to adjust advanced configuration settings for Kali Linux",
+   "exec": "x-terminal-emulator -e kali-tweaks -title \"Kali Tweaks\"",
+   "terminal": false,
+   "icon": "kali-tweaks",
+   "category": "kali-services-and-other-tools",
+   "desktop": "kali-tweaks.desktop"
+  },
+  {
+   "name": "udptunnel",
+   "comment": "Tunnel UDP packets over a TCP connection",
+   "exec": "udptunnel -h",
+   "terminal": true,
+   "icon": "kali-udptunnel",
+   "category": "kali-protocol-tunneling",
+   "desktop": "kali-udptunnel.desktop"
+  },
+  {
+   "name": "unicornscan",
+   "comment": "Userland distributed TCP/IP stack",
+   "exec": "unicornscan -h",
+   "terminal": true,
+   "icon": "kali-unicornscan",
+   "category": "kali-network-information",
+   "desktop": "kali-unicornscan.desktop"
+  },
+  {
+   "name": "unix-privesc-check",
+   "comment": "Script to check for simple privilege escalation vectors",
+   "exec": "unix-privesc-check",
+   "terminal": true,
+   "icon": "kali-unix-privesc-check",
+   "category": "kali-privilege-escalation",
+   "desktop": "kali-unix-privesc-check.desktop"
+  },
+  {
+   "name": "voiphopper",
+   "comment": "Runs a VLAN hop security test",
+   "exec": "voiphopper -h",
+   "terminal": true,
+   "icon": "kali-voiphopper",
+   "category": "kali-voip",
+   "desktop": "kali-voiphopper.desktop"
+  },
+  {
+   "name": "wafw00f",
+   "comment": "Identify and fingerprint Web Application Firewall products",
+   "exec": "wafw00f -h",
+   "terminal": true,
+   "icon": "kali-wafw00f",
+   "category": "kali-network-security-appliances",
+   "desktop": "kali-wafw00f.desktop"
+  },
+  {
+   "name": "wapiti",
+   "comment": "A web application vulnerability scanner in Python",
+   "exec": "wapiti -h",
+   "terminal": true,
+   "icon": "kali-wapiti",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-wapiti.desktop"
+  },
+  {
+   "name": "wash",
+   "comment": "brute force attack tool against Wi-Fi Protected Setup PIN number",
+   "exec": "wash -h",
+   "terminal": true,
+   "icon": "kali-wash",
+   "category": "kali-wifi",
+   "desktop": "kali-wash.desktop"
+  },
+  {
+   "name": "webshells",
+   "comment": "Collection of webshells",
+   "exec": "webshells",
+   "terminal": true,
+   "icon": "kali-webshells",
+   "category": "kali-persistence",
+   "desktop": "kali-webshells.desktop"
+  },
+  {
+   "name": "weevely",
+   "comment": "Weaponized web shell",
+   "exec": "weevely terminal -h",
+   "terminal": true,
+   "icon": "kali-weevely",
+   "category": "kali-persistence",
+   "desktop": "kali-weevely.desktop"
+  },
+  {
+   "name": "wfuzz",
+   "comment": "A web application bruteforcer",
+   "exec": "wfuzz -h",
+   "terminal": true,
+   "icon": "kali-wfuzz",
+   "category": "kali-web-scanning",
+   "desktop": "kali-wfuzz.desktop"
+  },
+  {
+   "name": "whatweb",
+   "comment": "Next generation Web scanner. Identify technologies used by websites.",
+   "exec": "whatweb -h",
+   "terminal": true,
+   "icon": "kali-whatweb",
+   "category": "kali-web-scanning",
+   "desktop": "kali-whatweb.desktop"
+  },
+  {
+   "name": "wifite",
+   "comment": "Python script to automate wireless auditing using aircrack-ng tools",
+   "exec": "wifite -h",
+   "terminal": true,
+   "icon": "kali-wifite",
+   "category": "kali-wifi-credential-access",
+   "desktop": "kali-wifite.desktop"
+  },
+  {
+   "name": "winpeas",
+   "comment": "Privilege Escalation Awesome Scripts SUITE",
+   "exec": "winpeas",
+   "terminal": true,
+   "icon": "kali-winpeas",
+   "category": "kali-privilege-escalation",
+   "desktop": "kali-winpeas.desktop"
+  },
+  {
+   "name": "wordlists",
+   "comment": "Contains the rockyou wordlist",
+   "exec": "wordlists",
+   "terminal": true,
+   "icon": "kali-wordlists",
+   "category": "kali-password-profiling-wordlists",
+   "desktop": "kali-wordlists.desktop"
+  },
+  {
+   "name": "wpscan",
+   "comment": "WordPress Security Scanner",
+   "exec": "wpscan -h",
+   "terminal": true,
+   "icon": "kali-wpscan",
+   "category": "kali-web-vulnerability-scanning",
+   "desktop": "kali-wpscan.desktop"
+  },
+  {
+   "name": "Kali Linux",
+   "comment": "The official web site of Kali Linux",
+   "exec": "x-www-browser https://www.kali.org/",
+   "terminal": false,
+   "icon": "kali-www",
+   "category": "kali-kali-offsec-links",
+   "desktop": "kali-www.desktop"
+  },
+  {
+   "name": "minicom",
+   "comment": "Friendly serial communication program",
+   "exec": "minicom -h",
+   "terminal": true,
+   "icon": "kali-minicom",
+   "category": "kali-application-layer-protocol",
+   "desktop": "minicom.desktop"
+  },
+  {
+   "name": "OffSec Training",
+   "comment": "Follow courses and get certified to show off your skills",
+   "exec": "x-www-browser https://www.offsec.com/courses-and-certifications/?utm_source=kali&utm_medium=os&utm_campaign=desktop",
+   "terminal": false,
+   "icon": "offsec",
+   "category": "kali-kali-offsec-links",
+   "desktop": "offsec-training.desktop"
+  },
+  {
+   "name": "ophcrack",
+   "comment": "A Microsoft Windows password cracker using rainbow tables.",
+   "exec": "ophcrack",
+   "terminal": false,
+   "icon": "ophcrack",
+   "category": "kali-password-cracking",
+   "desktop": "ophcrack.desktop"
+  },
+  {
+   "name": "wireshark",
+   "comment": "Interactively dump and analyze network traffic",
+   "exec": "/usr/share/kali-menu/helper-scripts/wireshark.sh %f",
+   "terminal": false,
+   "icon": "org.wireshark.Wireshark",
+   "category": "kali-network-sniffing",
+   "desktop": "org.wireshark.Wireshark.desktop"
+  },
+  {
+   "name": "Root Terminal Emulator",
+   "comment": "Opens a terminal as the root user, using sudo to ask for the password",
+   "exec": "pkexec x-terminal-emulator",
+   "terminal": false,
+   "icon": "utilities-root-terminal",
+   "category": "kali-services-and-other-tools",
+   "desktop": "root-terminal.desktop"
+  },
+  {
+   "name": "sqlitebrowser",
+   "comment": "Light GUI editor for SQLite databases",
+   "exec": "sqlitebrowser %f",
+   "terminal": false,
+   "icon": "sqlitebrowser",
+   "category": "kali-databases",
+   "desktop": "sqlitebrowser.desktop"
+  },
+  {
+   "name": "VulnHub",
+   "comment": "Vulnerable by design - lab to download virtual machines to test your skills",
+   "exec": "x-www-browser https://www.vulnhub.com/",
+   "terminal": false,
+   "icon": "vulnhub",
+   "category": "kali-kali-offsec-links",
+   "desktop": "vulnhub.desktop"
+  },
+  {
+   "name": "xfreerdp",
+   "comment": "FreeRDP X11 client",
+   "exec": "xfreerdp",
+   "terminal": true,
+   "icon": "FreeRDP",
+   "category": "kali-pass-the-hash",
+   "desktop": "xfreerdp.desktop"
+  },
+  {
+   "name": "zenmap",
+   "comment": "Graphical Nmap frontend and results viewer",
+   "exec": "pkexec zenmap %F",
+   "terminal": false,
+   "icon": "kali-zenmap",
+   "category": "kali-network-information",
+   "desktop": "zenmap.desktop"
+  }
+ ]
+}
